@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Welcome {{user}}</h2>
+
+<a href="/mybookings"><button>My Bookings</button></a>
+
+<table>
+<tr><th>ID</th><th>Type</th><th>Price</th><th>Status</th></tr>
+{% for room in rooms %}
+<tr>
+<td>{{room[0]}}</td>
+<td>{{room[1]}}</td>
+<td>{{room[2]}}</td>
+<td>{{room[3]}}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Book Room</h3>
+<form action="/book" method="post">
+<input type="number" name="room_id" placeholder="Room ID" required>
+<input type="date" name="check_in" required>
+<input type="date" name="check_out" required>
+<button>Book</button>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Invoice</h2>
+
+{% if data %}
+<p>Booking ID: {{data[0]}}</p>
+<p>Room ID: {{data[1]}}</p>
+<p>Room Type: {{data[2]}}</p>
+<p>Price: ₹{{data[3]}}</p>
+<p>Check-in: {{data[4]}}</p>
+<p>Check-out: {{data[5]}}</p>
+
+<hr>
+<h3>Total: ₹{{data[3]}}</h3>
+{% endif %}
+
+{% endblock %}

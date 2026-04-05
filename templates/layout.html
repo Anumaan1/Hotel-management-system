@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel System</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+<h2>Hotel Management</h2>
+{% if user %}
+<a href="/logout">Logout</a>
+{% endif %}
+</div>
+
+<div class="container">
+{% with messages = get_flashed_messages() %}
+{% for msg in messages %}
+<p class="flash">{{msg}}</p>
+{% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
